@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mosskin: Signals of Heavy Metals</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ccff00; 
+        }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: #050505;
+            color: #d1d5db;
+            overflow-x: hidden;
+        }
+
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Neon Glows */
+        .glow-neon:hover {
+            box-shadow: 0 0 20px rgba(204, 255, 0, 0.15);
+            border-color: #ccff00;
+        }
+        .glow-cyan:hover {
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.15);
+            border-color: #00ffcc;
+        }
+        .glow-red:hover {
+            box-shadow: 0 0 20px rgba(255, 51, 102, 0.15);
+            border-color: #ff3366;
+        }
+
+        /* Video Player Controls */
+        .video-overlay {
+            transition: opacity 0.5s ease;
+        }
+        .video-control-button svg {
+            pointer-events: none;
+        }
+        .video-range {
+            accent-color: #ccff00;
+        }
+        .video-range::-webkit-slider-runnable-track {
+            height: 4px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #ccff00 var(--progress, 0%), rgba(255,255,255,0.18) var(--progress, 0%));
+        }
+        .video-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 14px;
+            height: 14px;
+            margin-top: -5px;
+            border-radius: 999px;
+            background: #ccff00;
+            box-shadow: 0 0 16px rgba(204,255,0,0.55);
+        }
+        .video-range::-moz-range-track {
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.18);
+        }
+        .video-range::-moz-range-progress {
+            height: 4px;
+            border-radius: 999px;
+            background: #ccff00;
+        }
+        .video-range::-moz-range-thumb {
+            width: 14px;
+            height: 14px;
+            border: 0;
+            border-radius: 999px;
+            background: #ccff00;
+            box-shadow: 0 0 16px rgba(204,255,0,0.55);
+        }
+        .hidden {
+            display: none !important;
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        /* Image Gallery Transition */
+        .gallery-img {
+            transition: opacity 0.3s ease-in-out;
+        }
+        .thumb-active {
+            border-color: #ccff00;
+            opacity: 1;
+        }
+        .thumb-inactive {
+            border-color: rgba(255,255,255,0.2);
+            opacity: 0.5;
+        }
+        .thumb-inactive:hover {
+            border-color: #ccff00;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#ccff00] selection:text-black">
+
+    <!-- MAIN CONTENT -->
+    <main class="flex flex-col w-full">
+
+        <!-- HERO SECTION -->
+        <section class="relative w-full h-screen flex flex-col justify-center items-center overflow-hidden bg-[#050505]">
+            <!-- Background Grids -->
+            <div class="absolute inset-0 bg-[linear-gradient(rgba(0,255,204,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,255,204,0.03)_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(204,255,0,0.1)_0%,transparent_70%)]"></div>
+
+            <div class="z-10 text-center px-4 max-w-4xl relative">
+                <!-- HUD Decoration Top -->
+                <div class="flex justify-between items-center w-full mb-8 opacity-50 text-[#00ffcc] font-mono text-xs tracking-[0.2em]">
+                    <span>SYS.BOOT.SEQUENCE</span>
+                    <span>[ MOSS_INTERFACE_V.2.4 ]</span>
+                </div>
+
+                <h1 class="font-orbitron text-5xl md:text-7xl lg:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#ccff00] via-white to-[#00ffcc] drop-shadow-[0_0_15px_rgba(204,255,0,0.5)] mb-6 tracking-tighter">
+                    MOSSKIN
+                </h1>
+                
+                <h2 class="font-orbitron text-lg md:text-2xl text-white/80 tracking-widest mb-8 border-y border-white/10 py-2">
+                    SIGNALS OF HEAVY METALS
+                </h2>
+
+                <div class="font-rajdhani text-xl md:text-2xl text-gray-400 mb-12 space-y-2">
+                    <p>An interactive narrative about sensing invisible toxic signals.</p>
+                    <p class="text-gray-500 text-lg italic">"To sense the invisible is to bear the weight of a silent reality."</p>
+                </div>
+
+                <a href="#interactive-film" class="group relative inline-flex items-center gap-3 px-8 py-4 bg-white/5 border border-[#ccff00] text-[#ccff00] font-orbitron font-bold tracking-wider hover:bg-[#ccff00] hover:text-black transition-all duration-300 backdrop-blur-sm">
+                    <span class="relative z-10">ENTER INTERACTIVE STORY</span>
+                    <span class="relative z-10 text-sm opacity-70">/ INITIATE</span>
+                    <div class="absolute inset-0 bg-[#ccff00] opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-300"></div>
+                    <i data-lucide="arrow-down-circle" class="w-5 h-5 relative z-10 animate-bounce"></i>
+                </a>
+            </div>
+
+            <!-- Vertical Decoration Lines -->
+            <div class="absolute left-10 top-0 bottom-0 w-[1px] bg-white/10 hidden md:block"></div>
+            <div class="absolute right-10 top-0 bottom-0 w-[1px] bg-white/10 hidden md:block"></div>
+        </section>
+
+        <!-- INTERACTIVE FILM SECTION -->
+        <section id="interactive-film" class="relative w-full py-20 px-6 md:px-20 border-b border-white/5">
+            <!-- Section Header -->
+            <div class="mb-12 relative">
+                <div class="flex items-baseline gap-4 mb-2">
+                    <span class="font-orbitron text-[#ccff00] text-xl md:text-2xl font-bold opacity-80">01</span>
+                    <h2 class="font-orbitron text-3xl md:text-5xl font-bold text-white uppercase tracking-wider">Story: Mosskin</h2>
+                </div>
+                <div class="h-[1px] w-full bg-gradient-to-r from-[#ccff00] via-[#00ffcc] to-transparent opacity-50 mb-4"></div>
+                <p class="font-rajdhani text-lg text-cyan-400/80 max-w-2xl">// Follow the toxic signals. Your choice—equip the device or walk unprotected—will lead to different futures.</p>
+            </div>
+
+            <!-- Video Player Container -->
+            <div class="relative w-full aspect-video bg-black border border-white/10 rounded-sm mb-16 overflow-hidden group shadow-2xl">
+                
+                <!-- The Video Element -->
+                <video id="storyVideo" class="w-full h-full object-cover" playsinline preload="auto">
+                    <!-- Default to 1.mp4 -->
+                    <source src="video/1.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+
+                <!-- UI: Start Screen (Transparent Background) -->
+                <div id="startOverlay" class="absolute inset-0 bg-transparent flex flex-col items-center justify-center z-30 transition-opacity duration-500">
+                     <!-- Radial gradient only behind button for visibility -->
+                     <div class="absolute inset-0 bg-[radial-gradient(circle,rgba(0,0,0,0.5)_0%,transparent_50%)]"></div>
+                    
+                    <div class="relative z-10 w-24 h-24 rounded-full border border-[#ccff00] flex items-center justify-center mb-6 cursor-pointer hover:scale-110 transition-transform shadow-[0_0_30px_rgba(204,255,0,0.2)] bg-black/20 backdrop-blur-[2px]" onclick="startStory()">
+                        <i data-lucide="play" class="w-10 h-10 text-[#ccff00] ml-1"></i>
+                    </div>
+                    <p class="relative z-10 font-orbitron text-[#ccff00] tracking-[0.3em] text-sm animate-pulse">INITIATE SEQUENCE</p>
+                </div>
+
+                <!-- UI: Choice Overlay (Hidden initially) -->
+                <div id="choiceOverlay" class="absolute inset-0 bg-black/90 flex flex-col items-center justify-center z-50 hidden opacity-0 transition-opacity duration-500">
+                    <h3 class="font-orbitron text-2xl md:text-4xl text-white mb-12 tracking-wider">DECISION POINT DETECTED</h3>
+                    <div class="flex flex-col md:flex-row gap-8 w-full max-w-4xl px-4">
+                        <!-- Option A -->
+                        <button onclick="chooseBranch('A')" class="flex-1 group relative overflow-hidden border border-[#ccff00]/50 p-8 hover:bg-[#ccff00]/10 transition-all text-left">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-[#ccff00] transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
+                            <h4 class="font-orbitron text-2xl text-[#ccff00] mb-2 group-hover:text-white">EQUIP DEVICE</h4>
+                            <p class="text-sm text-gray-400 font-rajdhani mb-4">Visualize signals. Active engagement with the environment.</p>
+                            <div class="inline-flex items-center gap-2 bg-[#ccff00]/20 text-[#ccff00] px-3 py-1 text-xs font-bold tracking-widest group-hover:bg-[#ccff00] group-hover:text-black transition-colors">
+                                SELECT BRANCH A <i data-lucide="chevron-right" class="w-3 h-3"></i>
+                            </div>
+                        </button>
+                        
+                        <!-- Option B -->
+                        <button onclick="chooseBranch('B')" class="flex-1 group relative overflow-hidden border border-[#ff3366]/50 p-8 hover:bg-[#ff3366]/10 transition-all text-left">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-[#ff3366] transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
+                            <h4 class="font-orbitron text-2xl text-[#ff3366] mb-2 group-hover:text-white">WALK UNPROTECTED</h4>
+                            <p class="text-sm text-gray-400 font-rajdhani mb-4">Remain numb. Invisible accumulation of heavy metals.</p>
+                            <div class="inline-flex items-center gap-2 bg-[#ff3366]/20 text-[#ff3366] px-3 py-1 text-xs font-bold tracking-widest group-hover:bg-[#ff3366] group-hover:text-black transition-colors">
+                                SELECT BRANCH B <i data-lucide="chevron-right" class="w-3 h-3"></i>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- UI: Replay Overlay (Hidden initially) -->
+                <div id="replayOverlay" class="absolute inset-0 bg-black/80 flex flex-col items-center justify-center z-50 hidden opacity-0">
+                    <h3 class="font-orbitron text-3xl text-white mb-6">SIMULATION COMPLETE</h3>
+                    <button onclick="resetStory()" class="px-8 py-3 border border-white/50 hover:border-white hover:bg-white hover:text-black text-white font-orbitron tracking-widest transition-all">
+                        RESTART SYSTEM
+                    </button>
+                </div>
+
+                <!-- HUD Elements (Decoration) -->
+                <div class="absolute top-4 left-4 flex gap-2 pointer-events-none z-10">
+                    <div id="recIndicator" class="h-1 w-1 bg-red-500 rounded-full animate-pulse opacity-0"></div>
+                    <span id="recText" class="font-mono text-[10px] text-red-500 opacity-0">REC</span>
+                </div>
+                <div class="absolute bottom-4 right-4 font-mono text-[#ccff00] text-xs pointer-events-none z-10">
+                    COORD: 34.0522° N, 118.2437° W
+                </div>
+
+                <!-- Video Controls -->
+                <div class="absolute inset-x-0 bottom-0 z-40 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-3 md:px-5 pb-3 pt-10">
+                    <div class="flex items-center gap-3 mb-3">
+                        <button id="playPauseBtn" type="button" class="video-control-button w-9 h-9 border border-white/20 bg-black/45 text-white/80 hover:text-[#ccff00] hover:border-[#ccff00] transition-colors flex items-center justify-center" aria-label="Play video">
+                            <i id="playPauseIcon" data-lucide="play" class="w-4 h-4"></i>
+                        </button>
+                        <button id="jumpBackBtn" type="button" class="video-control-button w-9 h-9 border border-white/20 bg-black/45 text-white/80 hover:text-[#ccff00] hover:border-[#ccff00] transition-colors flex items-center justify-center" aria-label="Back 10 seconds">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        </button>
+                        <input id="videoProgress" class="video-range w-full h-4 bg-transparent cursor-pointer" type="range" min="0" max="100" value="0" step="0.1" aria-label="Video progress">
+                        <button id="jumpForwardBtn" type="button" class="video-control-button w-9 h-9 border border-white/20 bg-black/45 text-white/80 hover:text-[#ccff00] hover:border-[#ccff00] transition-colors flex items-center justify-center" aria-label="Forward 10 seconds">
+                            <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs font-mono text-white/70">
+                        <div class="flex items-center gap-2">
+                            <span id="currentTime">00:00</span>
+                            <span class="text-white/25">/</span>
+                            <span id="durationTime">00:00</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-[#00ffcc]/70 tracking-widest">SPEED</span>
+                            <input id="speedControl" class="video-range w-28 h-4 bg-transparent cursor-pointer" type="range" min="0.5" max="2" value="1" step="0.25" aria-label="Playback speed">
+                            <span id="speedLabel" class="w-10 text-right text-[#ccff00]">1x</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Narrative Architecture Visualizer -->
+            <div class="relative max-w-6xl mx-auto">
+                <h3 class="font-orbitron text-white/50 text-sm mb-8 text-center uppercase tracking-widest border-b border-white/5 pb-2">Narrative Architecture</h3>
+                <div class="flex flex-col md:flex-row justify-between items-center gap-6 relative">
+                    <!-- Line -->
+                    <div class="absolute top-1/2 left-0 w-full h-[2px] bg-white/10 hidden md:block -z-10"></div>
+
+                    <!-- Step 1 -->
+                    <button type="button" onclick="jumpToStoryVideo('video/1.mp4')" class="glass-panel p-5 w-full md:w-64 relative group border-white/10 hover:border-white/30 transition-colors text-left cursor-pointer hover:-translate-y-1 duration-300" aria-label="Jump to 1.mp4">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i data-lucide="activity" class="w-5 h-5 text-white"></i>
+                            <h4 class="font-bold text-white">Unseen Risks</h4>
+                        </div>
+                        <p class="text-xs text-gray-400">1.mp4 - Hidden danger</p>
+                    </button>
+
+                    <!-- Branch Icon -->
+                    <div class="hidden md:flex flex-col items-center justify-center h-32 w-20 relative z-0">
+                        <i data-lucide="git-fork" class="text-[#00ffcc] w-8 h-8 rotate-90"></i>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="flex flex-col gap-6 relative z-10 w-full md:w-auto">
+                        <button type="button" onclick="jumpToStoryVideo('video/2A.mp4', 'node-2a')" id="node-2a" class="glass-panel glow-neon p-5 w-full md:w-64 border-l-4 border-l-[#ccff00]/0 transition-all text-left cursor-pointer hover:-translate-y-1 duration-300" aria-label="Jump to 2A.mp4">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-2 h-2 bg-[#ccff00] rounded-full"></div>
+                                <h4 class="font-bold text-[#ccff00]">With Device</h4>
+                            </div>
+                            <p class="text-xs text-gray-400">2A.mp4 - Sensing signals</p>
+                        </button>
+                        <button type="button" onclick="jumpToStoryVideo('video/2B.mp4', 'node-2b')" id="node-2b" class="glass-panel glow-red p-5 w-full md:w-64 border-l-4 border-l-[#ff3366]/0 transition-all text-left cursor-pointer hover:-translate-y-1 duration-300" aria-label="Jump to 2B.mp4">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-2 h-2 bg-[#ff3366] rounded-full"></div>
+                                <h4 class="font-bold text-[#ff3366]">Without Device</h4>
+                            </div>
+                            <p class="text-xs text-gray-400">2B.mp4 - Unprotected</p>
+                        </button>
+                    </div>
+
+                    <!-- Converge Icon -->
+                    <div class="hidden md:flex flex-col items-center justify-center h-32 w-20 relative z-0">
+                        <div class="w-full h-[1px] bg-white/10"></div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <button type="button" onclick="jumpToStoryVideo('video/3.mp4')" class="glass-panel p-5 w-full md:w-64 relative group border-white/10 hover:border-white/30 transition-colors text-left cursor-pointer hover:-translate-y-1 duration-300" aria-label="Jump to 3.mp4">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i data-lucide="activity" class="w-5 h-5 text-white"></i>
+                            <h4 class="font-bold text-white">In the Wake</h4>
+                        </div>
+                        <p class="text-xs text-gray-400">3.mp4 - Reflection</p>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- DEVICE SECTION -->
+        <section id="device" class="relative w-full py-20 px-6 md:px-20 bg-[#080808] overflow-hidden">
+            <!-- Background Grid Accent -->
+            <div class="absolute right-0 top-0 w-1/2 h-full bg-[linear-gradient(rgba(204,255,0,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(204,255,0,0.02)_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none"></div>
+
+            <div class="mb-12 relative">
+                <div class="flex items-baseline gap-4 mb-2">
+                    <span class="font-orbitron text-[#ccff00] text-xl md:text-2xl font-bold opacity-80">02</span>
+                    <h2 class="font-orbitron text-3xl md:text-5xl font-bold text-white uppercase tracking-wider">The Moss Device</h2>
+                </div>
+                <div class="h-[1px] w-full bg-gradient-to-r from-[#ccff00] via-[#00ffcc] to-transparent opacity-50 mb-4"></div>
+                <p class="font-rajdhani text-lg text-cyan-400/80 max-w-2xl">// A bio-digital interface for detecting environmental toxicity.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <!-- Left: Device Visualization / Image Gallery -->
+                <div class="flex flex-col gap-4">
+                    <!-- Main Image Frame -->
+                    <div class="relative w-full aspect-video bg-black/50 border border-white/10 rounded-lg overflow-hidden group">
+                        <!-- HUD Corners -->
+                        <div class="absolute top-2 left-2 w-4 h-4 border-t border-l border-[#ccff00]/50 z-20"></div>
+                        <div class="absolute top-2 right-2 w-4 h-4 border-t border-r border-[#ccff00]/50 z-20"></div>
+                        <div class="absolute bottom-2 left-2 w-4 h-4 border-b border-l border-[#ccff00]/50 z-20"></div>
+                        <div class="absolute bottom-2 right-2 w-4 h-4 border-b border-r border-[#ccff00]/50 z-20"></div>
+
+                        <!-- Active Image -->
+                        <img id="deviceMainImg" src="image/1/8.png" alt="Device Main View" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-all duration-500 hover:scale-105">
+                        
+                        <!-- Overlay Text -->
+                        <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/80 to-transparent p-4 z-10">
+                            <span class="font-mono text-[#ccff00] text-xs tracking-widest">MODEL: MOSS_SENS_V2 // 3840x2160 RENDER</span>
+                        </div>
+                    </div>
+
+                    <!-- Thumbnails -->
+                    <div class="flex gap-4 overflow-x-auto pb-2 scrollbar-thin">
+                        <div onclick="changeDeviceImg('image/1/8.png', this)" class="thumb-active w-24 md:w-32 aspect-video border-2 cursor-pointer relative overflow-hidden group transition-all shrink-0 rounded-sm">
+                            <img src="image/1/8.png" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-[#ccff00]/10 hidden group-hover:block"></div>
+                        </div>
+                        <div onclick="changeDeviceImg('image/1/6.png', this)" class="thumb-inactive w-24 md:w-32 aspect-video border-2 cursor-pointer relative overflow-hidden group transition-all shrink-0 rounded-sm">
+                            <img src="image/1/6.png" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-[#ccff00]/10 hidden group-hover:block"></div>
+                        </div>
+                        <div onclick="changeDeviceImg('image/1/5.png', this)" class="thumb-inactive w-24 md:w-32 aspect-video border-2 cursor-pointer relative overflow-hidden group transition-all shrink-0 rounded-sm">
+                            <img src="image/1/5.png" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-[#ccff00]/10 hidden group-hover:block"></div>
+                        </div>
+                        <!-- Additional Images -->
+                        <div onclick="changeDeviceImg('image/1/1.png', this)" class="thumb-inactive w-24 md:w-32 aspect-video border-2 cursor-pointer relative overflow-hidden group transition-all shrink-0 rounded-sm">
+                            <img src="image/1/1.png" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-[#ccff00]/10 hidden group-hover:block"></div>
+                        </div>
+                        <div onclick="changeDeviceImg('image/1/2.png', this)" class="thumb-inactive w-24 md:w-32 aspect-video border-2 cursor-pointer relative overflow-hidden group transition-all shrink-0 rounded-sm">
+                            <img src="image/1/2.png" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-[#ccff00]/10 hidden group-hover:block"></div>
+                        </div>
+                        <div onclick="changeDeviceImg('image/1/3.png', this)" class="thumb-inactive w-24 md:w-32 aspect-video border-2 cursor-pointer relative overflow-hidden group transition-all shrink-0 rounded-sm">
+                            <img src="image/1/3.png" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-[#ccff00]/10 hidden group-hover:block"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Info Cards -->
+                <div class="space-y-6">
+                    <div class="glass-panel p-6 relative group overflow-hidden">
+                        <div class="bg-black/40 border-b border-white/5 px-4 py-2 flex items-center justify-between -mx-6 -mt-6 mb-4">
+                            <span class="font-orbitron text-xs tracking-widest uppercase text-white/70">CONCEPT</span>
+                            <i data-lucide="corner-right-down" class="w-3 h-3 text-white/20"></i>
+                        </div>
+                        <p class="font-rajdhani text-lg text-gray-300 leading-relaxed">
+                            The Moss Device integrates living biomatter with digital sensors. It acts as an external organ, translating invisible heavy metal concentration levels into haptic and visual feedback for the wearer.
+                        </p>
+                    </div>
+
+                    <div class="glass-panel p-6 relative group overflow-hidden">
+                        <div class="bg-black/40 border-b border-white/5 px-4 py-2 flex items-center justify-between -mx-6 -mt-6 mb-4">
+                            <span class="font-orbitron text-xs tracking-widest uppercase text-white/70">FUNCTIONS</span>
+                        </div>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="eye" class="w-5 h-5 text-[#ccff00] mt-1 shrink-0"></i>
+                                <div>
+                                    <h5 class="font-bold text-white text-sm">Visual Feedback</h5>
+                                    <p class="text-xs text-gray-400">Real-time color shifts indicating toxicity levels.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="cpu" class="w-5 h-5 text-[#00ffcc] mt-1 shrink-0"></i>
+                                <div>
+                                    <h5 class="font-bold text-white text-sm">Bio-Sensing</h5>
+                                    <p class="text-xs text-gray-400">Moss cultures react to atmospheric heavy metals.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="zap" class="w-5 h-5 text-[#ff3366] mt-1 shrink-0"></i>
+                                <div>
+                                    <h5 class="font-bold text-white text-sm">Haptic Warning</h5>
+                                    <p class="text-xs text-gray-400">Vibration patterns alert wearer of high density zones.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-panel p-6 relative group overflow-hidden">
+                        <div class="flex gap-4 items-start">
+                             <i data-lucide="book-open" class="w-5 h-5 text-white/50 mt-1"></i>
+                             <p class="font-rajdhani text-sm text-gray-400 italic">
+                                 "Walking through the industrial district, the device begins to pulse. The moss chamber glows a cautionary amber. You realize the air you are breathing is laden with lead dust from the old factory."
+                             </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESEARCH SECTION -->
+        <section id="research" class="relative w-full py-20 px-6 md:px-20 border-t border-white/5">
+            <div class="mb-12 relative">
+                <div class="flex items-baseline gap-4 mb-2">
+                    <span class="font-orbitron text-[#ccff00] text-xl md:text-2xl font-bold opacity-80">03</span>
+                    <h2 class="font-orbitron text-3xl md:text-5xl font-bold text-white uppercase tracking-wider">Research & Mapping</h2>
+                </div>
+                <div class="h-[1px] w-full bg-gradient-to-r from-[#ccff00] via-[#00ffcc] to-transparent opacity-50 mb-4"></div>
+                <p class="font-rajdhani text-lg text-cyan-400/80 max-w-2xl">// Deconstructing the invisible network of heavy metal pollution.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1: Inspiration -->
+                <div onclick="openResearch('r1')" class="glass-panel glow-cyan p-5 flex flex-col gap-4 relative group h-full transition-all duration-300 cursor-pointer">
+                    <div class="bg-black/40 border-b border-white/5 px-4 py-2 -mx-5 -mt-5 mb-0 flex justify-between">
+                        <span class="font-orbitron text-xs tracking-widest text-white/70">INSPIRATION</span>
+                    </div>
+                    <h3 class="font-bold text-white text-xl">Inspiration & Background</h3>
+                    <p class="text-sm text-gray-300 flex-1">2022 Consumer Reports on dark chocolate lead levels. The journey of heavy metals in the ecosystem.</p>
+                    <div class="relative w-full h-40 bg-black/40 border border-dashed border-white/20 overflow-hidden group-hover:border-[#00ffcc]/50 transition-colors">
+                        <img src="image/2/1.png" class="w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity grayscale hover:grayscale-0" alt="Research">
+                        <div class="absolute top-2 right-2 bg-black/60 rounded px-1 text-[10px] text-[#00ffcc] opacity-0 group-hover:opacity-100 transition-opacity">EXPAND</div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Impacts -->
+                <div onclick="openResearch('r2')" class="glass-panel glow-cyan p-5 flex flex-col gap-4 relative group h-full transition-all duration-300 cursor-pointer">
+                    <div class="bg-black/40 border-b border-white/5 px-4 py-2 -mx-5 -mt-5 mb-0 flex justify-between">
+                        <span class="font-orbitron text-xs tracking-widest text-white/70">IMPACTS</span>
+                    </div>
+                    <h3 class="font-bold text-white text-xl">Ecological & Human Impacts</h3>
+                    <p class="text-sm text-gray-300 flex-1">Neurotoxicity, bioaccumulation, and skeletal damage caused by Cd, Pb, and Hg.</p>
+                    <div class="relative w-full h-40 bg-black/40 border border-dashed border-white/20 overflow-hidden group-hover:border-[#00ffcc]/50 transition-colors">
+                        <img src="image/2/2.png" class="w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity grayscale hover:grayscale-0" alt="Research">
+                        <div class="absolute top-2 right-2 bg-black/60 rounded px-1 text-[10px] text-[#00ffcc] opacity-0 group-hover:opacity-100 transition-opacity">GALLERY [2]</div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Signals -->
+                <div onclick="openResearch('r3')" class="glass-panel glow-cyan p-5 flex flex-col gap-4 relative group h-full transition-all duration-300 md:col-span-2 lg:col-span-1 cursor-pointer">
+                    <div class="bg-black/40 border-b border-white/5 px-4 py-2 -mx-5 -mt-5 mb-0 flex justify-between">
+                        <span class="font-orbitron text-xs tracking-widest text-white/70">SIGNALS</span>
+                    </div>
+                    <h3 class="font-bold text-white text-xl">Signals: Past, Present, Future</h3>
+                    <p class="text-sm text-gray-300 flex-1">Mapping the visibility of pollution. From visible smog to invisible chemical threats.</p>
+                    <div class="relative w-full h-40 bg-black/40 border border-dashed border-white/20 overflow-hidden group-hover:border-[#00ffcc]/50 transition-colors">
+                        <img src="image/2/4.png" class="w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity grayscale hover:grayscale-0" alt="Research">
+                        <div class="absolute top-2 right-2 bg-black/60 rounded px-1 text-[10px] text-[#00ffcc] opacity-0 group-hover:opacity-100 transition-opacity">EXPAND</div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Analysis -->
+                <div onclick="openResearch('r4')" class="glass-panel glow-cyan p-5 flex flex-col gap-4 relative group h-full transition-all duration-300 cursor-pointer">
+                    <div class="bg-black/40 border-b border-white/5 px-4 py-2 -mx-5 -mt-5 mb-0 flex justify-between">
+                        <span class="font-orbitron text-xs tracking-widest text-white/70">ANALYSIS</span>
+                    </div>
+                    <h3 class="font-bold text-white text-xl">Multi-Dimensional Impacts</h3>
+                    <p class="text-sm text-gray-300 flex-1">Ecological, Technological, Social, Cultural, Political, and Economical impacts.</p>
+                    <div class="relative w-full h-40 bg-black/40 border border-dashed border-white/20 overflow-hidden group-hover:border-[#00ffcc]/50 transition-colors">
+                        <img src="image/2/5.png" class="w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity grayscale hover:grayscale-0" alt="Research">
+                        <div class="absolute top-2 right-2 bg-black/60 rounded px-1 text-[10px] text-[#00ffcc] opacity-0 group-hover:opacity-100 transition-opacity">EXPAND</div>
+                    </div>
+                </div>
+
+                 <!-- Card 5: History -->
+                 <div onclick="openResearch('r5')" class="glass-panel glow-cyan p-5 flex flex-col gap-4 relative group h-full transition-all duration-300 cursor-pointer">
+                    <div class="bg-black/40 border-b border-white/5 px-4 py-2 -mx-5 -mt-5 mb-0 flex justify-between">
+                        <span class="font-orbitron text-xs tracking-widest text-white/70">HISTORY</span>
+                    </div>
+                    <h3 class="font-bold text-white text-xl">Pollution History</h3>
+                    <p class="text-sm text-gray-300 flex-1">Four stages from 1950s hidden accumulation to future symbiotic governance.</p>
+                    <div class="relative w-full h-40 bg-black/40 border border-dashed border-white/20 overflow-hidden group-hover:border-[#00ffcc]/50 transition-colors">
+                        <img src="image/2/6.png" class="w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity grayscale hover:grayscale-0" alt="Research">
+                        <div class="absolute top-2 right-2 bg-black/60 rounded px-1 text-[10px] text-[#00ffcc] opacity-0 group-hover:opacity-100 transition-opacity">EXPAND</div>
+                    </div>
+                </div>
+
+                 <!-- Card 6: Design -->
+                 <div onclick="openResearch('r6')" class="glass-panel glow-cyan p-5 flex flex-col gap-4 relative group h-full transition-all duration-300 cursor-pointer">
+                    <div class="bg-black/40 border-b border-white/5 px-4 py-2 -mx-5 -mt-5 mb-0 flex justify-between">
+                        <span class="font-orbitron text-xs tracking-widest text-white/70">DESIGN</span>
+                    </div>
+                    <h3 class="font-bold text-white text-xl">Why Moss?</h3>
+                    <p class="text-sm text-gray-300 flex-1">Moss as bio-indicator. Creating perceptible interfaces for invisible data.</p>
+                    <div class="relative w-full h-40 bg-black/40 border border-dashed border-white/20 overflow-hidden group-hover:border-[#00ffcc]/50 transition-colors">
+                        <img src="image/2/8.png" class="w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity grayscale hover:grayscale-0" alt="Research">
+                        <div class="absolute top-2 right-2 bg-black/60 rounded px-1 text-[10px] text-[#00ffcc] opacity-0 group-hover:opacity-100 transition-opacity">EXPAND</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REFLECTION SECTION -->
+        <section id="reflection" class="relative w-full py-24 px-6 md:px-20 overflow-hidden">
+             <!-- Large Background Halo -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-[radial-gradient(circle,rgba(255,255,255,0.05)_0%,transparent_70%)] rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="mb-12 relative z-10">
+                <div class="flex items-baseline gap-4 mb-2">
+                    <span class="font-orbitron text-[#ccff00] text-xl md:text-2xl font-bold opacity-80">04</span>
+                    <h2 class="font-orbitron text-3xl md:text-5xl font-bold text-white uppercase tracking-wider">Reflection</h2>
+                </div>
+                <div class="h-[1px] w-full bg-gradient-to-r from-[#ccff00] via-[#00ffcc] to-transparent opacity-50 mb-4"></div>
+                <p class="font-rajdhani text-lg text-cyan-400/80 max-w-2xl">// Two paths, one reality. The choice defines our future sensitivity.</p>
+            </div>
+
+            <!-- Grid for Device Choices -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto mb-8 relative z-10">
+                <div class="glass-panel glow-neon p-6 bg-gradient-to-br from-[#ccff00]/5 to-transparent flex flex-col h-full">
+                    <h3 class="font-orbitron text-2xl text-[#ccff00] mb-6 uppercase border-b border-[#ccff00]/20 pb-2">With Device / Choosing Awareness</h3>
+                    <div class="font-rajdhani text-lg text-gray-300 leading-relaxed space-y-4">
+                        <p>By choosing to wear the device, we are accepting a kind of responsibility. It does not remove toxicity from our lives, but it allows us to see what we usually cannot see.</p>
+                        <p>Awareness here is not just about information — it is about recognising that our bodies and the environment are already connected in ways we often ignore.</p>
+                        <p>The moss becomes a reminder of that connection. It responds to the world more honestly than we do. Through it, the invisible becomes visible, and this visibility pushes us toward more careful and ethical decisions.</p>
+                        <p class="text-[#ccff00]/80 italic">This choice is not about fear. It is about allowing ourselves to stay present with what is real.</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel glow-red p-6 bg-gradient-to-bl from-[#ff3366]/5 to-transparent flex flex-col h-full">
+                    <h3 class="font-orbitron text-2xl text-[#ff3366] mb-6 uppercase border-b border-[#ff3366]/20 pb-2">Without Device / Remaining Numb</h3>
+                    <div class="font-rajdhani text-lg text-gray-300 leading-relaxed space-y-4">
+                        <p>Choosing not to use the device may feel easier. Silence can feel like safety, and not knowing seems to protect us from anxiety.</p>
+                        <p>But toxicity continues whether we acknowledge it or not. The body absorbs what the world gives it. Numbness delays discomfort, but it does not change the long-term reality.</p>
+                        <p>This path reflects a familiar human tendency: we often prefer comfort over confrontation. Yet the cost of this comfort slowly builds inside us — a quiet surrender to environmental harm that remains unspoken.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Section: Beyond Choices -->
+            <div class="max-w-6xl mx-auto mb-16 relative z-10">
+                <div class="glass-panel p-8 border-t-2 border-t-[#00ffcc]/30">
+                    <h3 class="font-orbitron text-2xl text-[#00ffcc] mb-6 uppercase text-center">Reflection / Beyond the Two Choices</h3>
+                    <div class="font-rajdhani text-lg text-gray-300 leading-relaxed space-y-4 max-w-4xl mx-auto text-center">
+                        <p>Mosskin is not designed to tell us which path is correct. Instead, it reveals something deeper: both choices exist within the same polluted world.</p>
+                        <p>The question is not “device or no device.” The real question is how we choose to live when the environment is already part of our bodies, and when our bodies are quietly recording what the world has done.</p>
+                        <p>In this sense, Mosskin is not a solution. It is a way of paying attention. It makes slow harm perceptible, and invites us to rethink what it means to care for ourselves when the boundary between inside and outside is no longer clear.</p>
+                        <p class="text-white font-bold">Awareness is not a cure, but it may be the first step toward refusing indifference.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Closing Thought -->
+            <div class="text-center max-w-4xl mx-auto relative z-10">
+                <div class="inline-block border-y border-[#00ffcc]/30 py-8 px-8 backdrop-blur-sm bg-black/30">
+                    <p class="font-orbitron text-xl md:text-2xl text-white/90 tracking-wide mb-6">
+                        “This project is not a machine that fixes toxicity, but a device that helps us recognise how deeply we are shaped by it.”
+                    </p>
+                    <div class="font-rajdhani text-lg text-gray-400 italic space-y-2">
+                        <p>It asks one simple question:</p>
+                        <p class="text-[#ccff00]">When harm becomes invisible, what does it take for us to notice it again — and what kind of future does that noticing make possible?</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="w-full py-8 border-t border-white/10 bg-black text-center relative z-20">
+        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#ccff00] to-transparent opacity-50"></div>
+        <div class="flex flex-col items-center gap-2 font-mono text-xs text-gray-500 uppercase tracking-widest">
+            <p class="text-white/80">Mosskin: Signals of Heavy Metals</p>
+            <p>© 2025 - 2026</p>
+        </div>
+    </footer>
+
+    <!-- RESEARCH IMAGE MODAL -->
+    <div id="researchModal" class="fixed inset-0 z-[100] bg-black/95 backdrop-blur-md hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-4">
+        <div class="relative w-full max-w-7xl h-[90vh] glass-panel border border-[#00ffcc]/30 flex flex-col bg-black/40">
+            <!-- Header -->
+            <div class="flex justify-between items-center p-4 border-b border-white/10 bg-black/60">
+                <h3 id="modalTitle" class="font-orbitron text-xl text-[#00ffcc] tracking-wider uppercase">TITLE</h3>
+                <button onclick="closeResearch()" class="text-white/50 hover:text-[#ff3366] transition-colors p-2 hover:bg-white/10 rounded-full">
+                    <i data-lucide="x" class="w-8 h-8"></i>
+                </button>
+            </div>
+            
+            <!-- Content Area -->
+            <div class="flex-1 relative overflow-hidden flex items-center justify-center p-4">
+                <!-- Nav Prev -->
+                <button id="modalPrev" onclick="changeSlide(-1)" class="absolute left-4 z-20 p-3 bg-black/60 border border-white/20 rounded-full hover:bg-[#00ffcc] hover:text-black transition-all hover:scale-110 hidden">
+                    <i data-lucide="chevron-left" class="w-8 h-8"></i>
+                </button>
+                
+                <!-- Image Wrapper -->
+                <div class="relative w-full h-full flex items-center justify-center">
+                    <img id="modalImg" src="" class="max-w-full max-h-full object-contain drop-shadow-[0_0_50px_rgba(0,0,0,0.8)] transition-all duration-300">
+                </div>
+    
+                <!-- Nav Next -->
+                <button id="modalNext" onclick="changeSlide(1)" class="absolute right-4 z-20 p-3 bg-black/60 border border-white/20 rounded-full hover:bg-[#00ffcc] hover:text-black transition-all hover:scale-110 hidden">
+                    <i data-lucide="chevron-right" class="w-8 h-8"></i>
+                </button>
+            </div>
+            
+            <!-- Footer Info -->
+            <div class="h-10 border-t border-white/10 flex items-center justify-center gap-2 bg-black/60 text-xs font-mono text-gray-400">
+                <span id="modalCounter" class="hidden">PAGE 1 / 1</span>
+                <span class="text-[#00ffcc]/50"> // VISUAL_DATA_ANALYSIS_MODE</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIC SCRIPT -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Video Elements
+        const video = document.getElementById('storyVideo');
+        const startOverlay = document.getElementById('startOverlay');
+        const choiceOverlay = document.getElementById('choiceOverlay');
+        const replayOverlay = document.getElementById('replayOverlay');
+        const videoProgress = document.getElementById('videoProgress');
+        const currentTimeLabel = document.getElementById('currentTime');
+        const durationTimeLabel = document.getElementById('durationTime');
+        const speedControl = document.getElementById('speedControl');
+        const speedLabel = document.getElementById('speedLabel');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        
+        // HUD Elements
+        const recIndicator = document.getElementById('recIndicator');
+        const recText = document.getElementById('recText');
+
+        // State Tracking
+        let currentStage = 0; // 0: Start, 1: Branch A, 2: Branch B, 3: Finale
+        let hasChosen = false;
+
+        // --- STORY LOGIC ---
+        function startStory() {
+            startOverlay.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                startOverlay.classList.add('hidden');
+                playVideo('video/1.mp4');
+                toggleRecording(true);
+            }, 500);
+        }
+
+        function playVideo(src) {
+            const selectedSpeed = Number(speedControl.value);
+            video.src = src;
+            video.load();
+            video.playbackRate = selectedSpeed;
+            updateSpeedLabel(selectedSpeed);
+            updateProgress();
+            video.play().then(updatePlayPauseButton).catch(updatePlayPauseButton);
+        }
+
+        function hideStoryOverlays() {
+            startOverlay.classList.add('hidden', 'opacity-0', 'pointer-events-none');
+            choiceOverlay.classList.add('hidden', 'opacity-0');
+            replayOverlay.classList.add('hidden', 'opacity-0');
+        }
+
+        function jumpToStoryVideo(src, activeNodeId) {
+            hideStoryOverlays();
+            document.getElementById('interactive-film').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.getElementById('node-2a').style.borderColor = activeNodeId === 'node-2a' ? '#ccff00' : 'transparent';
+            document.getElementById('node-2b').style.borderColor = activeNodeId === 'node-2b' ? '#ff3366' : 'transparent';
+            playVideo(src);
+            toggleRecording(true);
+        }
+
+        function formatTime(seconds) {
+            if (!Number.isFinite(seconds)) return '00:00';
+            const minutes = Math.floor(seconds / 60);
+            const remainingSeconds = Math.floor(seconds % 60);
+            return `${String(minutes).padStart(2, '0')}:${String(remainingSeconds).padStart(2, '0')}`;
+        }
+
+        function updateProgress() {
+            const duration = video.duration || 0;
+            const currentTime = video.currentTime || 0;
+            const progress = duration ? (currentTime / duration) * 100 : 0;
+            videoProgress.value = progress;
+            videoProgress.style.setProperty('--progress', `${progress}%`);
+            currentTimeLabel.textContent = formatTime(currentTime);
+            durationTimeLabel.textContent = formatTime(duration);
+        }
+
+        function seekVideo() {
+            if (!video.duration) return;
+            const progress = Number(videoProgress.value);
+            video.currentTime = (progress / 100) * video.duration;
+            videoProgress.style.setProperty('--progress', `${progress}%`);
+        }
+
+        function jumpVideo(seconds) {
+            if (!video.duration) return;
+            const targetTime = Math.min(Math.max(video.currentTime + seconds, 0), video.duration);
+            if (typeof video.fastSeek === 'function') {
+                video.fastSeek(targetTime);
+            } else {
+                video.currentTime = targetTime;
+            }
+            updateProgress();
+        }
+
+        function updateSpeedLabel(speed) {
+            speedLabel.textContent = `${Number(speed).toFixed(speed % 1 === 0 ? 0 : 2).replace(/0$/, '')}x`;
+        }
+
+        function updatePlayPauseButton() {
+            const iconName = video.paused ? 'play' : 'pause';
+            playPauseBtn.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+            playPauseBtn.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4"></i>`;
+            lucide.createIcons();
+        }
+
+        function togglePlayPause() {
+            hideStoryOverlays();
+            if (video.paused) {
+                video.play().then(updatePlayPauseButton).catch(updatePlayPauseButton);
+                toggleRecording(true);
+            } else {
+                video.pause();
+                updatePlayPauseButton();
+                toggleRecording(false);
+            }
+        }
+
+        video.addEventListener('loadedmetadata', updateProgress);
+        video.addEventListener('timeupdate', updateProgress);
+        video.addEventListener('play', updatePlayPauseButton);
+        video.addEventListener('pause', updatePlayPauseButton);
+        video.addEventListener('ended', updatePlayPauseButton);
+        videoProgress.addEventListener('input', seekVideo);
+        playPauseBtn.addEventListener('pointerdown', (event) => {
+            event.preventDefault();
+            togglePlayPause();
+        });
+        document.getElementById('jumpBackBtn').addEventListener('pointerdown', (event) => {
+            event.preventDefault();
+            jumpVideo(-10);
+        });
+        document.getElementById('jumpForwardBtn').addEventListener('pointerdown', (event) => {
+            event.preventDefault();
+            jumpVideo(10);
+        });
+        speedControl.addEventListener('input', () => {
+            const speed = Number(speedControl.value);
+            video.playbackRate = speed;
+            updateSpeedLabel(speed);
+            speedControl.style.setProperty('--progress', `${((speed - 0.5) / 1.5) * 100}%`);
+        });
+        speedControl.style.setProperty('--progress', '33.333%');
+
+        function toggleRecording(active) {
+            if(active) {
+                recIndicator.classList.remove('opacity-0');
+                recText.classList.remove('opacity-0');
+            } else {
+                recIndicator.classList.add('opacity-0');
+                recText.classList.add('opacity-0');
+            }
+        }
+
+        video.addEventListener('ended', () => {
+            const currentSrc = video.currentSrc;
+            if (currentSrc.indexOf('1.mp4') !== -1) {
+                choiceOverlay.classList.remove('hidden');
+                void choiceOverlay.offsetWidth;
+                choiceOverlay.classList.remove('opacity-0');
+                toggleRecording(false);
+            } 
+            else if (currentSrc.indexOf('2A.mp4') !== -1 || currentSrc.indexOf('2B.mp4') !== -1) {
+                playVideo('video/3.mp4');
+                toggleRecording(true);
+            } 
+            else if (currentSrc.indexOf('3.mp4') !== -1) {
+                replayOverlay.classList.remove('hidden');
+                void replayOverlay.offsetWidth;
+                replayOverlay.classList.remove('opacity-0');
+                toggleRecording(false);
+            }
+        });
+
+        function chooseBranch(option) {
+            choiceOverlay.classList.add('opacity-0');
+            setTimeout(() => {
+                choiceOverlay.classList.add('hidden');
+                if(option === 'A') {
+                    document.getElementById('node-2a').style.borderColor = '#ccff00';
+                    playVideo('video/2A.mp4');
+                } else {
+                    document.getElementById('node-2b').style.borderColor = '#ff3366';
+                    playVideo('video/2B.mp4');
+                }
+                toggleRecording(true);
+            }, 500);
+        }
+
+        function resetStory() {
+            replayOverlay.classList.add('opacity-0');
+            setTimeout(() => {
+                replayOverlay.classList.add('hidden');
+                startOverlay.classList.remove('hidden');
+                void startOverlay.offsetWidth;
+                startOverlay.classList.remove('opacity-0', 'pointer-events-none');
+                document.getElementById('node-2a').style.borderColor = 'transparent';
+                document.getElementById('node-2b').style.borderColor = 'transparent';
+            }, 500);
+        }
+        
+        // --- DEVICE IMAGE LOGIC ---
+        function changeDeviceImg(src, element) {
+            const mainImg = document.getElementById('deviceMainImg');
+            mainImg.style.opacity = '0';
+            setTimeout(() => {
+                mainImg.src = src;
+                mainImg.style.opacity = '1';
+            }, 300);
+            const thumbs = element.parentElement.children;
+            for(let i=0; i<thumbs.length; i++) {
+                thumbs[i].classList.remove('thumb-active');
+                thumbs[i].classList.add('thumb-inactive');
+            }
+            element.classList.remove('thumb-inactive');
+            element.classList.add('thumb-active');
+        }
+
+        // --- RESEARCH MODAL LOGIC ---
+        const researchData = {
+            'r1': { 
+                title: 'Inspiration & Background', 
+                images: ['image/2/1.png'] 
+            },
+            'r2': { 
+                title: 'Ecological & Human Impacts', 
+                images: ['image/2/2.png', 'image/2/3.png'] 
+            },
+            'r3': { 
+                title: 'Signals: Past, Present, Future', 
+                images: ['image/2/4.png'] 
+            },
+            'r4': { 
+                title: 'Multi-Dimensional Impacts', 
+                images: ['image/2/5.png'] 
+            },
+            'r5': { 
+                title: 'Pollution History', 
+                images: ['image/2/6.png'] 
+            },
+            'r6': { 
+                title: 'Why Moss?', 
+                images: ['image/2/8.png'] 
+            }
+        };
+
+        let currentModalImages = [];
+        let currentImageIndex = 0;
+        const modal = document.getElementById('researchModal');
+        const modalImg = document.getElementById('modalImg');
+        const modalTitle = document.getElementById('modalTitle');
+        const prevBtn = document.getElementById('modalPrev');
+        const nextBtn = document.getElementById('modalNext');
+        const counter = document.getElementById('modalCounter');
+
+        function openResearch(id) {
+            const data = researchData[id];
+            if(!data) return;
+
+            currentModalImages = data.images;
+            currentImageIndex = 0;
+            modalTitle.innerText = data.title;
+            
+            updateModalImage();
+            
+            // Show modal
+            modal.classList.remove('hidden');
+            void modal.offsetWidth; // Force Reflow
+            modal.classList.remove('opacity-0');
+        }
+
+        function closeResearch() {
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modalImg.src = ''; // Clear image
+            }, 300);
+        }
+
+        function updateModalImage() {
+            // Fade out slightly
+            modalImg.style.opacity = '0.5';
+            
+            setTimeout(() => {
+                modalImg.src = currentModalImages[currentImageIndex];
+                modalImg.style.opacity = '1';
+            }, 150);
+
+            // Handle Nav Buttons
+            if(currentModalImages.length > 1) {
+                prevBtn.classList.remove('hidden');
+                nextBtn.classList.remove('hidden');
+                counter.classList.remove('hidden');
+                counter.innerText = `PAGE ${currentImageIndex + 1} / ${currentModalImages.length}`;
+            } else {
+                prevBtn.classList.add('hidden');
+                nextBtn.classList.add('hidden');
+                counter.classList.add('hidden');
+            }
+        }
+
+        function changeSlide(direction) {
+            currentImageIndex += direction;
+            
+            // Loop functionality
+            if (currentImageIndex < 0) currentImageIndex = currentModalImages.length - 1;
+            if (currentImageIndex >= currentModalImages.length) currentImageIndex = 0;
+            
+            updateModalImage();
+        }
+
+        // --- UTILS ---
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
